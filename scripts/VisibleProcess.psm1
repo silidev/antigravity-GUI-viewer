@@ -84,6 +84,10 @@ function Start-VisibleProcess {
         [ref]$exitCode
     )
 
+    if (-not $Wait) {
+        Write-Warning "Launched PID $procId without -Wait. Inside an Antigravity exebox Job Object, this process will be terminated when the shell exits. Use -NoConsole -Wait with IsDaemon: true to keep GUI windows open."
+    }
+
     return [PSCustomObject]@{
         ProcessId   = $procId
         FilePath    = $resolvedExe
