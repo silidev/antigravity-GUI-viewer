@@ -61,4 +61,5 @@ Test-ListExitsZero
 Test-MissingTargetExitsTwo
 Test-NonExistentDesktopExitsOne
 Test-InvalidTimeoutExitsTwo
+$global:LASTEXITCODE = 0
 Write-Output 'All SwitchExeboxDesktop tests passed (5/5).'
