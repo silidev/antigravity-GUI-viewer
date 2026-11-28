@@ -1,0 +1,11 @@
+{
+  "name": "antigravity-GUI-viewer",
+  "displayName": "Antigravity GUI Viewer",
+  "description": "Detect hidden GUI windows on Windows WinSta0\\exebox-* desktops, switch to them with a return overlay, and launch GUI apps visibly on WinSta0\\Default.",
+  "version": "1.0.0",
+  "suggestedPrompts": [
+    "Check for hidden GUI windows on exebox desktops",
+    "Switch to the hidden exebox desktop",
+    "Launch a GUI app visibly on the default desktop"
+  ]
+}

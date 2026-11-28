@@ -1,0 +1,18 @@
+{
+  "detect-hidden-exebox-windows": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "scripts\\check-exebox-windows.exe",
+        "timeout": 5
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "scripts\\check-exebox-windows.exe --stop",
+        "timeout": 5
+      }
+    ]
+  }
+}

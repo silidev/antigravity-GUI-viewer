@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build binaries
+        shell: powershell
+        run: .\scripts\build.ps1
+
+      - name: Run tests
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          .\tests\CheckExeboxWindows.Tests.ps1
+          .\tests\SwitchExeboxDesktop.Tests.ps1
+          .\tests\VisibleProcess.Tests.ps1
+
+      - name: Upload release assets
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            scripts/check-exebox-windows.exe
+            scripts/switch-exebox-desktop.exe
