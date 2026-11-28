@@ -2,8 +2,9 @@
 
 ## 1. Visible Desktop Launch (`WinSta0\Default`)
 - Antigravity's Windows command sandbox (`exebox`) runs in Session `1` (`WinSta0`) on an isolated hidden desktop (`WinSta0\exebox-*`), so standard launches (`Start-Process`, `& app.exe`, plain `git difftool`) open invisibly off-screen.
-- Whenever launching an external GUI or interactive console window that the user needs to see, target `WinSta0\Default` using `scripts\start-visible.ps1` (or `Start-VisibleProcess` / `open-visible` from `scripts\VisibleProcess.psm1`):
-  - Direct GUI app (detached): `.\scripts\start-visible.ps1 "C:\Path\To\App.exe" "<args>"`
+- Whenever launching an external GUI or interactive console window that the user needs to see, target `WinSta0\Default` using `scripts\start-visible.ps1` (or `Start-VisibleProcess` / `open-visible` from `scripts\VisibleProcess.psm1`).
+- **Important (`exebox` Job Object):** Antigravity's `exebox` Job Object terminates child processes when a non-daemon `run_command` exits. For GUI apps that should stay open, always pass `-Wait` and run `run_command` with `IsDaemon: true` (or `WaitMsBeforeAsync` if waiting synchronously):
+  - Direct GUI app: `.\scripts\start-visible.ps1 -NoConsole -Wait "C:\Path\To\App.exe" "<args>"` (with `IsDaemon: true`)
   - Console wrapper spawning a GUI child (e.g., `git difftool`): `.\scripts\start-visible.ps1 -NoConsole -Wait git difftool --dir-diff` (`-NoConsole` suppresses an empty console box while GUI children inherit `WinSta0\Default`; `-Wait` keeps temporary directories alive until the GUI closes).
 
 ## 2. Hidden GUI Windows on `exebox-*` Desktops

@@ -36,8 +36,8 @@ While viewing the hidden desktop, click **Return to Default** in the top overlay
 
 ### Launch a GUI App Visibly on `WinSta0\Default`
 ```powershell
-# Direct GUI application
-.\scripts\start-visible.ps1 "C:\Program Files\Git\cmd\git-gui.exe"
+# Direct GUI application (use -Wait when running inside an exebox Job Object so it isn't killed on command exit)
+.\scripts\start-visible.ps1 -NoConsole -Wait notepad.exe
 
 # Console wrapper spawning a GUI child (suppresses empty console, waits for GUI close)
 .\scripts\start-visible.ps1 -NoConsole -Wait git difftool --dir-diff
