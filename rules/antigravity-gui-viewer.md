@@ -9,6 +9,7 @@
 
 ## 2. Hidden GUI Windows on `exebox-*` Desktops
 - Whenever hidden GUI windows are detected on `WinSta0\exebox-*` desktops (e.g., via the `detect-hidden-exebox-windows` `PreInvocation` or `Stop` hook), **always warn the user clearly** — even if they are old/lingering windows from earlier runs — because they consume system resources and may be waiting for user input.
+- Always include a standalone fenced code block containing the ready-to-run full-path switch command (`<plugin_dir>\scripts\switch-exebox-desktop.exe <desktop-name> --wait`) so the user can copy it with one click from the chat UI and run it directly (PowerShell, `cmd`, or `Win+R`) without waiting for the AI.
 - **Exception (Switcher-only desktop):** If an `exebox-*` desktop only contains a `switch-exebox-desktop` (`Exebox Desktop Switcher`) window and no other hidden GUI windows, **never** ask the user what to do with it — terminate it immediately (`Stop-Process` or kill its background task).
 - Present the resolution options to the user as a clickable multiple-choice selection prompt via `ask_question`:
   1. **(Recommended — Default) Switch to that hidden desktop** using `<plugin_dir>\scripts\switch-exebox-desktop.exe <desktop-name> --wait` (as a daemon `run_command`, with **no** automatic timeout unless the user explicitly requests `--timeout`).
