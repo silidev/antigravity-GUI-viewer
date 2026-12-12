@@ -5,7 +5,8 @@ param(
     [Parameter()][string]$WorkingDirectory = (Get-Location).Path,
     [Parameter()][AllowEmptyString()][string]$Desktop = 'WinSta0\Default',
     [Parameter()][switch]$NoConsole,
-    [Parameter()][switch]$Wait
+    [Parameter()][switch]$Wait,
+    [Parameter()][switch]$Minimized
 )
 
 Set-StrictMode -Version Latest
@@ -18,4 +19,5 @@ Start-VisibleProcess `
     -WorkingDirectory $WorkingDirectory `
     -Desktop $Desktop `
     -NoConsole:$NoConsole `
-    -Wait:$Wait
+    -Wait:$Wait `
+    -Minimized:$Minimized

@@ -63,6 +63,7 @@ function Start-VisibleProcess {
         [Parameter()][AllowEmptyString()][string]$Desktop = 'WinSta0\Default',
         [Parameter()][switch]$NoConsole,
         [Parameter()][switch]$Wait,
+        [Parameter()][switch]$Minimized,
         [Parameter(DontShow)][scriptblock]$ProcessStarter
     )
 
@@ -71,7 +72,7 @@ function Start-VisibleProcess {
     $commandLine = Format-Win32CommandLine -ExecutablePath $resolvedExe -ArgumentList $ArgumentList
 
     if ($null -ne $ProcessStarter) {
-        return & $ProcessStarter $commandLine $resolvedDir $Desktop ([bool]$NoConsole) ([bool]$Wait) $resolvedExe
+        return & $ProcessStarter $commandLine $resolvedDir $Desktop ([bool]$NoConsole) ([bool]$Wait) $resolvedExe ([bool]$Minimized)
     }
 
     [int]$exitCode = 0
@@ -81,6 +82,7 @@ function Start-VisibleProcess {
         $Desktop,
         [bool]$NoConsole,
         [bool]$Wait,
+        [bool]$Minimized,
         [ref]$exitCode
     )
 

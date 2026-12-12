@@ -6,6 +6,7 @@ namespace AntigravityGuiViewer {
     public static class NativeDesktopLauncher {
         private const int STARTF_USESHOWWINDOW = 0x00000001;
         private const short SW_SHOWNORMAL = 1;
+        private const short SW_SHOWMINNOACTIVE = 7;
         private const uint CREATE_NEW_CONSOLE = 0x00000010;
         private const uint CREATE_NEW_PROCESS_GROUP = 0x00000200;
         private const uint CREATE_NO_WINDOW = 0x08000000;
@@ -71,12 +72,23 @@ namespace AntigravityGuiViewer {
             bool noConsole,
             bool wait,
             out int exitCode) {
+            return StartOnDesktop(commandLine, workingDirectory, desktop, noConsole, wait, false, out exitCode);
+        }
+
+        public static int StartOnDesktop(
+            string commandLine,
+            string workingDirectory,
+            string desktop,
+            bool noConsole,
+            bool wait,
+            bool minimized,
+            out int exitCode) {
             exitCode = 0;
             var si = new STARTUPINFO();
             si.cb = Marshal.SizeOf(typeof(STARTUPINFO));
             si.lpDesktop = string.IsNullOrEmpty(desktop) ? null : desktop;
             si.dwFlags = STARTF_USESHOWWINDOW;
-            si.wShowWindow = SW_SHOWNORMAL;
+            si.wShowWindow = minimized ? SW_SHOWMINNOACTIVE : SW_SHOWNORMAL;
 
             uint flags = noConsole ? CREATE_NO_WINDOW : CREATE_NEW_CONSOLE;
             uint detachFlags = wait ? flags : (flags | CREATE_BREAKAWAY_FROM_JOB | CREATE_NEW_PROCESS_GROUP);
