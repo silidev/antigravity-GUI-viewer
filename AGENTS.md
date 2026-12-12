@@ -6,3 +6,4 @@
 - **PowerShell 5.1 `Add-Type` (C# 5)**: `scripts\VisibleProcess.psm1` compiles `scripts\NativeDesktopLauncher.cs` at runtime via PowerShell 5.1 `Add-Type` (C# 5). Avoid C# 6+ syntax (`$"..."`, `Marshal.SizeOf<T>()`).
 - **Build & Git**: `scripts\check-exebox-windows.exe` and `scripts\switch-exebox-desktop.exe` are gitignored; run `scripts\build.ps1` (`.NET Framework 4.x` `csc.exe`) after cloning or editing `.cs` files.
 - **Dropbox Path**: Repo resides on `L:\Dropbox\Prog\antigravity\antigravity-GUI-viewer`; rebuilding `.exe` files while Dropbox syncs or `PreInvocation` hooks run can trigger transient file locks.
+- **Minimized Launch**: `-Minimized` uses `SW_SHOWMINNOACTIVE` (`7`) so it does not steal focus; keep the 6-arg `StartOnDesktop` overload for backward compatibility.
